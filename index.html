@@ -1658,12 +1658,15 @@ html[data-h="4"] .hdx img:nth-child(2){left:30px;top:16px}html[data-h="4"] .hdx 
   /* real views and likes, kept in the owner's own database; nothing shows until the database answers */
   var STDB='https://doyoqbehqgmanonhoefa.supabase.co',STKEY='sb_publishable_JjLOmZOlzQVJdfVX_poM4w_w-dQdcmJ',stat={},stHide={},stMe=false,liked={},seen={};
   try{if(/[?&]me=1/.test(location.search))localStorage.setItem('bm-me','1');if(/[?&]me=0/.test(location.search))localStorage.removeItem('bm-me');stMe=!!localStorage.getItem('bm-me');liked=JSON.parse(localStorage.getItem('bm-liked')||'{}');seen=JSON.parse(sessionStorage.getItem('bm-seen')||'{}');}catch(e){}
+  /* real views and likes the same video got as an Instagram reel, added to the site's own count.
+     work-06: instagram.com/reel/DeeyM-QIPlf, read from the account's insights on 2026-11-29 */
+  var IGV={'work-06':{v:329,l:12}};
   function stFmt(n){return n<1000?String(n):(n/1000).toFixed(n<10000?1:0).replace('.0','')+'K';}
-  function stPaint(){wall.querySelectorAll('.card').forEach(function(c){var id=c.dataset.id,b=c.querySelector('.vstat');if(!b)return;var d=stat[id]||{},v=d.v||0,l=d.l||0;
+  function stPaint(){wall.querySelectorAll('.card').forEach(function(c){var id=c.dataset.id,b=c.querySelector('.vstat');if(!b)return;var d=stat[id]||{},g=IGV[id]||{},v=(d.v||0)+(g.v||0),l=(d.l||0)+(g.l||0);
     /* the view count shows only once a video has passed VMIN real views */
     var VMIN=250,ok=!!STDB&&!!stat.__ok&&!stHide[id];b.hidden=!ok||v<VMIN;var vv=b.querySelector('.vs-v');vv.hidden=v<VMIN;vv.querySelector('b').textContent=stFmt(v);
     var lb2=c.querySelector('.vs-l');lb2.querySelector('b').textContent=ok&&l>0?stFmt(l):'';lb2.setAttribute('aria-pressed',!!liked[id]);lb2.setAttribute('aria-label',(liked[id]?'ביטול לייק':'לייק')+' לסרטון '+dispNum(id)+(l?', '+l+' לייקים':''));
-    if(v>0)vv.setAttribute('aria-label',v+' צפיות');});}
+    if(v>0)vv.setAttribute('aria-label',v+' צפיות'+(g.v?', כולל הצפיות באינסטגרם':''));});}
   function stInc(id,k,by){if(!STDB)return;fetch(STDB+'/rest/v1/rpc/bump',{method:'POST',keepalive:true,headers:{apikey:STKEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_k:k,p_by:by})}).catch(function(){});}
   function stView(id){if(!STDB||stMe||seen[id]||isPh(id))return;seen[id]=1;try{sessionStorage.setItem('bm-seen',JSON.stringify(seen));}catch(e){}(stat[id]||(stat[id]={})).v=((stat[id].v)||0)+1;stInc(id,'v',1);stPaint();}
   if(STDB)fetch(STDB+'/rest/v1/stats?select=id,v,l,hide',{headers:{apikey:STKEY}}).then(function(r){return r.ok?r.json():null;}).then(function(a){if(!a||!a.forEach)return;var off=false;a.forEach(function(x){if(x.id==='_all'){off=x.hide;return;}stat[x.id]={v:x.v,l:x.l};if(x.hide)stHide[x.id]=1;});if(off)return;stat.__ok=1;stPaint();}).catch(function(){});
