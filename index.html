@@ -1660,7 +1660,8 @@ html[data-h="4"] .hdx img:nth-child(2){left:30px;top:16px}html[data-h="4"] .hdx 
   try{if(/[?&]me=1/.test(location.search))localStorage.setItem('bm-me','1');if(/[?&]me=0/.test(location.search))localStorage.removeItem('bm-me');stMe=!!localStorage.getItem('bm-me');liked=JSON.parse(localStorage.getItem('bm-liked')||'{}');}catch(e){}
   function stFmt(n){return n<1000?String(n):(n/1000).toFixed(n<10000?1:0).replace('.0','')+'K';}
   function stPaint(){wall.querySelectorAll('.card').forEach(function(c){var id=c.dataset.id,b=c.querySelector('.vstat');if(!b)return;var d=stat[id]||{},v=d.v||0,l=d.l||0;
-    var ok=!!STDB&&!!stat.__ok&&!stHide[id];b.hidden=!ok||v<1;var vv=b.querySelector('.vs-v');vv.hidden=v<1;vv.querySelector('b').textContent=stFmt(v);
+    /* the view count shows only once a video has passed VMIN real views */
+    var VMIN=250,ok=!!STDB&&!!stat.__ok&&!stHide[id];b.hidden=!ok||v<VMIN;var vv=b.querySelector('.vs-v');vv.hidden=v<VMIN;vv.querySelector('b').textContent=stFmt(v);
     var lb2=c.querySelector('.vs-l');lb2.querySelector('b').textContent=ok&&l>0?stFmt(l):'';lb2.setAttribute('aria-pressed',!!liked[id]);lb2.setAttribute('aria-label',(liked[id]?'ביטול לייק':'לייק')+' לסרטון '+dispNum(id)+(l?', '+l+' לייקים':''));
     if(v>0)vv.setAttribute('aria-label',v+' צפיות');});}
   function stInc(id,k,by){if(!STDB)return;fetch(STDB+'/rest/v1/rpc/bump',{method:'POST',keepalive:true,headers:{apikey:STKEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_k:k,p_by:by})}).catch(function(){});}
