@@ -1664,7 +1664,8 @@ html[data-h="4"] .hdx img:nth-child(2){left:30px;top:16px}html[data-h="4"] .hdx 
   function stPaint(){wall.querySelectorAll('.card').forEach(function(c){var id=c.dataset.id,b=c.querySelector('.vstat');if(!b)return;var d=stat[id]||{},g=IGV[id]||{},v=(d.v||0)+(g.v||0),l=(d.l||0)+(g.l||0);
     /* the view count shows only once a video has passed VMIN real views */
     var VMIN=250,ok=!!STDB&&!!stat.__ok&&!stHide[id];b.hidden=!ok||v<VMIN;var vv=b.querySelector('.vs-v');vv.hidden=v<VMIN;vv.querySelector('b').textContent=stFmt(v);
-    var lb2=c.querySelector('.vs-l');lb2.querySelector('b').textContent=ok&&l>0?stFmt(l):'';lb2.setAttribute('aria-pressed',!!liked[id]);lb2.setAttribute('aria-label',(liked[id]?'ביטול לייק':'לייק')+' לסרטון '+dispNum(id)+(l?', '+l+' לייקים':''));
+    var lb2=c.querySelector('.vs-l');/* the heart stays; the number of likes is not shown */
+    lb2.querySelector('b').textContent='';lb2.setAttribute('aria-pressed',!!liked[id]);lb2.setAttribute('aria-label',(liked[id]?'ביטול לייק':'לייק')+' לסרטון '+dispNum(id));
     if(v>0)vv.setAttribute('aria-label',v+' צפיות'+(g.v?', כולל הצפיות באינסטגרם':''));});}
   function stInc(id,k,by){if(!STDB)return;fetch(STDB+'/rest/v1/rpc/bump',{method:'POST',keepalive:true,headers:{apikey:STKEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_k:k,p_by:by})}).catch(function(){});}
   function stView(id){if(!STDB||stMe||seen[id]||isPh(id))return;seen[id]=1;try{sessionStorage.setItem('bm-seen',JSON.stringify(seen));}catch(e){}(stat[id]||(stat[id]={})).v=((stat[id].v)||0)+1;stInc(id,'v',1);stPaint();}
