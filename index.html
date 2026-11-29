@@ -1657,7 +1657,7 @@ html[data-h="4"] .hdx img:nth-child(2){left:30px;top:16px}html[data-h="4"] .hdx 
   });});
   /* real views and likes, kept in the owner's own database; nothing shows until the database answers */
   var STDB='https://doyoqbehqgmanonhoefa.supabase.co',STKEY='sb_publishable_JjLOmZOlzQVJdfVX_poM4w_w-dQdcmJ',stat={},stHide={},stMe=false,liked={},seen={};
-  try{if(/[?&]me=1/.test(location.search))localStorage.setItem('bm-me','1');if(/[?&]me=0/.test(location.search))localStorage.removeItem('bm-me');stMe=!!localStorage.getItem('bm-me');liked=JSON.parse(localStorage.getItem('bm-liked')||'{}');}catch(e){}
+  try{if(/[?&]me=1/.test(location.search))localStorage.setItem('bm-me','1');if(/[?&]me=0/.test(location.search))localStorage.removeItem('bm-me');stMe=!!localStorage.getItem('bm-me');liked=JSON.parse(localStorage.getItem('bm-liked')||'{}');seen=JSON.parse(sessionStorage.getItem('bm-seen')||'{}');}catch(e){}
   function stFmt(n){return n<1000?String(n):(n/1000).toFixed(n<10000?1:0).replace('.0','')+'K';}
   function stPaint(){wall.querySelectorAll('.card').forEach(function(c){var id=c.dataset.id,b=c.querySelector('.vstat');if(!b)return;var d=stat[id]||{},v=d.v||0,l=d.l||0;
     /* the view count shows only once a video has passed VMIN real views */
@@ -1665,8 +1665,16 @@ html[data-h="4"] .hdx img:nth-child(2){left:30px;top:16px}html[data-h="4"] .hdx 
     var lb2=c.querySelector('.vs-l');lb2.querySelector('b').textContent=ok&&l>0?stFmt(l):'';lb2.setAttribute('aria-pressed',!!liked[id]);lb2.setAttribute('aria-label',(liked[id]?'ביטול לייק':'לייק')+' לסרטון '+dispNum(id)+(l?', '+l+' לייקים':''));
     if(v>0)vv.setAttribute('aria-label',v+' צפיות');});}
   function stInc(id,k,by){if(!STDB)return;fetch(STDB+'/rest/v1/rpc/bump',{method:'POST',keepalive:true,headers:{apikey:STKEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_k:k,p_by:by})}).catch(function(){});}
-  function stView(id){if(!STDB||stMe||seen[id]||isPh(id))return;seen[id]=1;(stat[id]||(stat[id]={})).v=((stat[id].v)||0)+1;stInc(id,'v',1);stPaint();}
+  function stView(id){if(!STDB||stMe||seen[id]||isPh(id))return;seen[id]=1;try{sessionStorage.setItem('bm-seen',JSON.stringify(seen));}catch(e){}(stat[id]||(stat[id]={})).v=((stat[id].v)||0)+1;stInc(id,'v',1);stPaint();}
   if(STDB)fetch(STDB+'/rest/v1/stats?select=id,v,l,hide',{headers:{apikey:STKEY}}).then(function(r){return r.ok?r.json():null;}).then(function(a){if(!a||!a.forEach)return;var off=false;a.forEach(function(x){if(x.id==='_all'){off=x.hide;return;}stat[x.id]={v:x.v,l:x.l};if(x.hide)stHide[x.id]=1;});if(off)return;stat.__ok=1;stPaint();}).catch(function(){});
+  /* a catalog video that plays on screen for three seconds counts as a view, the way social platforms count;
+     once per video per visit, and never for the owner (stView keeps both rules) */
+  (function(){var tm=new WeakMap();
+    function vis(v){var r=v.getBoundingClientRect(),h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return r.height>0&&h>=r.height*.5;}
+    function stop(v){var t=tm.get(v);if(t){clearTimeout(t);tm.delete(v);}}
+    wall.addEventListener('playing',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO'||tm.get(v))return;var c=v.closest('.card');if(!c||seen[c.dataset.id])return;
+      tm.set(v,setTimeout(function(){tm.delete(v);if(!v.paused&&vis(v))stView(c.dataset.id);},3000));},true);
+    ['pause','waiting','emptied'].forEach(function(n){wall.addEventListener(n,function(e){if(e.target&&e.target.tagName==='VIDEO')stop(e.target);},true);});})();
   wall.addEventListener('click',function(e){var b=e.target.closest('.vs-l');if(!b)return;e.stopPropagation();var id=b.closest('.card').dataset.id,on=!liked[id];if(on)liked[id]=1;else delete liked[id];
     var d=stat[id]||(stat[id]={});d.l=Math.max(0,(d.l||0)+(on?1:-1));try{localStorage.setItem('bm-liked',JSON.stringify(liked));}catch(e2){}if(!stMe)stInc(id,'l',on?1:-1);stPaint();likedUp();toast(on?'נשמר ברשימת \u201cאהבתי\u201d':'הוסר מרשימת \u201cאהבתי\u201d',null);},true);
   /* rows of 3 that fill the width at the posters' real proportions; a leftover of 4 becomes 2+2, never 4 in a row */
