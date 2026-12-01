@@ -1,5 +1,9 @@
 # Project rules
 
+## Language (owner's standing rule)
+
+Every message to the owner is in Hebrew, including short status lines between tool calls. Only prompts for generation tools are written in English.
+
 ## Full work, always (owner's standing rule, 30.11.2026)
 
 Never do half a job. On every task, use the full potential of what is available:
