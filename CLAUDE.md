@@ -9,3 +9,10 @@ Never do half a job. On every task, use the full potential of what is available:
 - **Find the cause, not the symptom.** When a result comes back wrong, first ask what information the model was missing, and add it, before changing anything else.
 - **Budget.** The owner sets the spending limit for each job. Stay inside it; do everything else locally for free.
 - **Honest check.** Compare every result with the client's original photos, part by part, before showing it, and report what does not match.
+
+## Full plan first, then execute (owner's standing rule, 01.12.2026)
+
+- Before any paid work, ask for everything the job needs and close ONE full plan with the owner: goal and destination, format and length, shot list, how the product is worn, location, motion source, budget cap, sound, logo, and when he sees results. Use rounds of numbered questions with a recommended answer each.
+- Demand what is missing (files, references, decisions) up front instead of discovering it mid-work.
+- Do not ask him to approve pieces one by one while the plan is still open; once the plan is closed, execute it to the end inside the budget, and stop only at the checkpoints the plan names.
+- Look up facts yourself; ask him only for decisions.
