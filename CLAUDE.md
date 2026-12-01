@@ -14,6 +14,10 @@ Never do half a job. On every task, use the full potential of what is available:
 - **Budget.** The owner sets the spending limit for each job. Stay inside it; do everything else locally for free.
 - **Honest check.** Compare every result with the client's original photos, part by part, before showing it, and report what does not match.
 
+## Jewelry videos: always use the proven recipe (owner's standing rule, 01.12.2026)
+
+For every jewelry or product video, read and follow `docs/jewelry-video-recipe.md` before planning: the method, the tools, the checks and the list of what failed before. It produced the result the owner approved; do not fall back to the older single-reference, AI-invented-motion approach.
+
 ## Full plan first, then execute (owner's standing rule, 01.12.2026)
 
 - Before any paid work, ask for everything the job needs and close ONE full plan with the owner: goal and destination, format and length, shot list, how the product is worn, location, motion source, budget cap, sound, logo, and when he sees results. Use rounds of numbered questions with a recommended answer each.
